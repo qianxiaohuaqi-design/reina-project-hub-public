@@ -1,0 +1,2 @@
+# Optional isolated Chromium worker for Studio MCP SVG/PNG export.
+playwright>=1.48,<2

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daylight · 项目 MCP 审查</title>
+  <style>
+    body { margin: 0; background: #f6f8fb; color: #24354b; font: 15px/1.55 system-ui, sans-serif; }
+    main { max-width: 960px; margin: 28px auto; padding: 0 20px 36px; }
+    section, article { margin: 14px 0; padding: 14px 18px; border: 1px solid #dae3ee; border-radius: 12px; background: white; }
+    h1, h2, h3 { margin: 0 0 8px; } h2 { font-size: 19px; } h3 { font-size: 15px; }
+    form { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    input, button { font: inherit; padding: 5px 9px; } button { color: #23476e; cursor: pointer; }
+    button + button { margin-left: 8px; } pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f7fa; padding: 10px; }
+    textarea { width: min(100%, 520px); font: inherit; } #notice { color: #7f4837; }
+  </style>
+  <script src="/static/project-mcp-review.js" defer></script>
+</head>
+<body>
+<main>
+  <a href="/">返回 Daylight</a>
+  <h1>项目 MCP 审查</h1>
+  <p id="notice" role="status"></p>
+  <section id="sign-in" hidden>
+    <form id="login"><label>Daylight 密码 <input required type="password" name="password" autocomplete="current-password" /></label><button>登录</button></form>
+  </section>
+  <div id="session" hidden>
+    <section>
+      <h2>项目连接器</h2>
+      <form id="register"><label>名称 <input required maxlength="100" name="name" /></label>
+        <label><input type="checkbox" name="propose" /> 允许提交待审改动</label><button>注册</button></form>
+      <p id="new-secret" hidden><label>本次连接器凭据<br /><textarea rows="2" readonly></textarea></label> <button type="button">隐藏凭据</button></p>
+      <div id="principals"></div>
+    </section>
+    <section><h2>操作审查</h2>
+      <label>状态 <select id="queue-state"><option value="active">全部待处理</option><option value="pending">待审批</option>
+        <option value="approved">已批准</option><option value="recent">近期记录</option></select></label>
+      <button id="refresh">刷新队列</button><div id="queue"></div>
+      <button id="previous-page">上一页</button><button id="next-page">下一页</button>
+    </section>
+    <section><h2>最近审计</h2><div id="audit"></div></section>
+  </div>
+</main>
+</body>
+</html>

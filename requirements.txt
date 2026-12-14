@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+# Windows does not reliably ship IANA timezone data used by zoneinfo.
+tzdata>=2025.2; sys_platform == "win32"
+openpyxl==3.1.5
+defusedxml==0.7.1
+Markdown==3.10.2
+bleach==6.3.0

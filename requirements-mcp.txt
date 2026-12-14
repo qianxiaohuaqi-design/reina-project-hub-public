@@ -1,0 +1,2 @@
+# Optional connector; not installed or activated by the main web app.
+mcp>=2.3,<3

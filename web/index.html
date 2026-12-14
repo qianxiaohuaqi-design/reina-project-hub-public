@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#edf6ff" />
+  <meta name="description" content="轻盈的个人项目与目标工作台" />
+  <title>Daylight · 我的项目工作台</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/roadmap.css" />
+  <link rel="stylesheet" href="/static/engagement.css" />
+  <script defer src="/static/app.js"></script>
+  <script defer src="/static/roadmap.js"></script>
+  <script defer src="/static/engagement.js"></script>
+</head>
+<body>
+<div class="ambient ambient-1" aria-hidden="true"></div><div class="ambient ambient-2" aria-hidden="true"></div>
+<section id="auth-screen" class="auth-screen">
+  <div class="login-card">
+    <div class="logo-mark logo-large" aria-hidden="true">✳</div>
+    <span class="eyebrow">A LITTLE SPACE FOR YOUR BIG IDEAS</span>
+    <h1>让每一个想法，<br>都有继续生长的空间。</h1>
+    <p>欢迎回来。你的项目、计划和今天想完成的小事，都在这里。</p>
+    <form id="login-form">
+      <label for="password">工作台密码</label>
+      <input id="password" name="password" type="password" required minlength="1" autocomplete="current-password" placeholder="输入你的密码" />
+      <button type="submit" class="btn primary login-btn">进入工作台 <span aria-hidden="true">↗</span></button>
+      <div id="login-error" class="login-error" role="alert"></div>
+    </form>
+    <small>个人私密空间 · 数据保存在你的服务器</small>
+  </div>
+</section>
+<div id="shell" class="shell" hidden>
+  <aside class="sidebar" id="sidebar" aria-label="主要导航">
+    <div class="brand"><div class="logo-mark" aria-hidden="true">✳</div><div><strong>daylight<span>.</span></strong><small>personal workspace</small></div></div>
+    <div class="sidebar-caption">WORKSPACE</div>
+    <nav id="nav" class="nav"></nav>
+    <nav class="nav" aria-label="协作模块"><a href="/collaboration/" class="studio-link">✦　AI 协作与日常</a></nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note"><div class="tiny-star">✦</div><span>Little progress<br><strong>is still progress.</strong></span><div class="note-cloud">☁</div></div>
+    <button type="button" data-action="logout" class="account-button"><span class="avatar">R</span><span class="account-label"><strong>My Workspace</strong><small>私人工作空间</small></span><span class="account-logout">⇥</span></button>
+  </aside>
+  <div id="mobile-scrim" class="mobile-scrim" hidden></div>
+  <div class="main-column">
+    <header class="topbar">
+      <button type="button" id="menu-button" data-action="menu" class="icon-button mobile-only" aria-label="打开菜单">☰</button>
+      <span class="topbar-breadcrumb">MY SPACE <span>/</span> <span id="crumb">总览</span></span>
+      <div class="topbar-right"><div class="live-dot"></div><span class="topbar-date" id="today-label"></span><button class="topbar-plus" type="button" data-action="new-task" aria-label="新建任务">＋</button></div>
+    </header>
+    <main id="content" class="content" aria-live="polite"></main>
+  </div>
+</div>
+<dialog id="editor" class="editor-dialog" aria-labelledby="editor-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daylight Studio 文件</title>
+  <style>
+    body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+    main { padding: 14px 16px; } p { margin: 0 0 8px; overflow-wrap: anywhere; }
+    button { font: inherit; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <p id="name" role="status">等待 Daylight Studio 文件</p>
+  <button id="download" type="button" disabled>下载文件</button>
+</main>
+<script>
+  (() => {
+    'use strict';
+    const button = document.getElementById('download');
+    const label = document.getElementById('name');
+    let file;
+
+    function show(result) {
+      file = null;
+      button.disabled = true;
+      label.textContent = '当前没有可下载的 Daylight Studio 文件';
+      const resource = result?.content?.find(block => block.type === 'resource' && typeof block.resource?.blob === 'string')?.resource;
+      if (!resource?.uri?.startsWith('daylight-studio://exports/') || resource.blob.length > 5_333_336) return;
+      const fields = result.structuredContent || result.structured_content || {};
+      const name = String(fields.file_name || 'Daylight Studio export').replace(/[\\/\x00-\x1f]/g, '_').slice(0, 200);
+      let bytes;
+      try { bytes = Uint8Array.from(atob(resource.blob), character => character.charCodeAt(0)); }
+      catch { return; }
+      if (!Number.isSafeInteger(fields.byte_count) || bytes.length !== fields.byte_count) return;
+      file = { name, bytes };
+      label.textContent = file.name;
+      button.disabled = false;
+    }
+
+    function checkChatGPTMetadata() {
+      const metadata = window.openai?.toolResponseMetadata;
+      const result = metadata?.mcp_tool_result || metadata?.call_tool_result;
+      if (result) show(result);
+    }
+
+    window.addEventListener('message', event => {
+      const packet = event.data;
+      if (event.source !== window.parent || packet?.jsonrpc !== '2.0') return;
+      if (packet.id === 1 && packet.result) {
+        window.parent.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/initialized' }, '*');
+      } else if (packet.method === 'ui/notifications/tool-result') {
+        show(packet.params);
+      }
+    });
+    window.addEventListener('openai:set_globals', checkChatGPTMetadata);
+    checkChatGPTMetadata();
+    window.parent.postMessage({ jsonrpc: '2.0', id: 1, method: 'ui/initialize', params: {
+      protocolVersion: '2026-01-26', appInfo: { name: 'Daylight Studio Download', version: '1.0.0' }, appCapabilities: {},
+    } }, '*');
+
+    button.addEventListener('click', () => {
+      if (!file) return;
+      try {
+        const url = URL.createObjectURL(new Blob([file.bytes], { type: 'application/octet-stream' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      } catch {
+        label.textContent = '无法下载文件，请使用 Daylight 中的下载链接。';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

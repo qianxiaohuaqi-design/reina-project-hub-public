@@ -1,0 +1,14 @@
+.studio-agent{display:grid;gap:12px;overflow:auto}
+.studio-agent-state{background:#edf4fc;border:1px solid #dce9f7;border-radius:10px;padding:12px;margin:0}
+.studio-agent nav,.studio-agent-scopes{display:flex;gap:8px;flex-wrap:wrap}
+.studio-agent button{border:1px solid #dbe6f2;border-radius:7px;background:#fff;padding:7px 10px;margin:2px}
+.studio-agent button[aria-pressed=true]{background:#e5effc;color:#376697}
+.studio-agent fieldset{border:1px solid #dbe6f2;border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.studio-agent legend{font-weight:600;padding:0 5px}
+.studio-agent fieldset label{display:flex;gap:6px;align-items:center}
+.studio-agent fieldset input[type=checkbox]{width:auto}
+.studio-agent fieldset p,.studio-agent-secret,.studio-agent fieldset pre{flex-basis:100%;margin:3px 0}
+.studio-agent fieldset pre{font-size:11px;overflow:auto;max-height:220px;padding:9px;background:#f0f5fa;white-space:pre-wrap;overflow-wrap:anywhere}
+.studio-agent-secret label{flex-direction:column;align-items:flex-start!important}
+.studio-agent ul{list-style:none;padding:0;margin:0}
+.studio-agent li{padding:5px 0;border-bottom:1px solid #edf2f8;overflow-wrap:anywhere}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>审计记录详情 · Daylight</title>
+    <link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/collaboration.css">
+    <link rel="stylesheet" href="/static/collaboration-audit.css">
+    <script defer src="/static/collaboration-audit.js"></script>
+</head>
+<body class="dl-collab"><div class="dl-collab-shell"><aside class="dl-collab-sidebar" aria-label="Daylight 模块导航"><a class="dl-brand" href="/"><span class="dl-mark">✳</span><span><strong>daylight.</strong><small>PERSONAL WORKSPACE</small></span></a><span class="dl-nav-label">WORKSPACE</span><a href="/">⌂　项目工作台</a><a href="/studio/">▦　创意工作室</a><a href="/collaboration/" aria-current="page">✦　AI 协作与日常</a><div class="dl-sidebar-note">Little progress<br><strong>is still progress.</strong></div></aside><main>
+        <nav aria-label="审计导航"><a id="audit-back" href="/collaboration/#audit">返回审计记录</a></nav>
+        <section class="card" aria-labelledby="audit-detail-title">
+            <h1 id="audit-detail-title" tabindex="-1">审计记录详情</h1>
+            <p id="audit-detail-status" role="status">正在加载审计记录…</p>
+            <dl id="audit-detail" class="audit-fields" hidden></dl>
+            <p id="audit-context" class="muted" hidden></p>
+            <section id="audit-recovery" aria-labelledby="audit-recovery-heading" hidden>
+                <h2 id="audit-recovery-heading">恢复入口</h2>
+                <p id="audit-recovery-steps"></p>
+                <a id="audit-recovery-link" aria-describedby="audit-recovery-steps"></a>
+            </section>
+        </section>
+    </main></div></body>
+</html>

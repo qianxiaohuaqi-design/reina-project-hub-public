@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daylight · AI 协作</title><link rel="stylesheet" href="/static/styles.css"><link rel="stylesheet" href="/static/collaboration.css"><link rel="stylesheet" href="/static/collaboration-audit.css"><script defer src="/static/collaboration-audit.js"></script><script defer src="/static/collaboration-policy.js"></script><script defer src="/static/collaboration.js"></script></head>
+<body class="dl-collab"><div class="dl-collab-shell"><aside class="dl-collab-sidebar" aria-label="Daylight 模块导航"><a class="dl-brand" href="/"><span class="dl-mark">✳</span><span><strong>daylight.</strong><small>PERSONAL WORKSPACE</small></span></a><span class="dl-nav-label">WORKSPACE</span><a href="/">⌂　项目工作台</a><a href="/studio/">▦　创意工作室</a><a href="/collaboration/" aria-current="page">✦　AI 协作与日常</a><div class="dl-sidebar-note">Little progress<br><strong>is still progress.</strong></div></aside><main><header><div><small class="page-kicker">WORKSPACE / AI COLLABORATION</small><h1>AI 协作与日常</h1></div></header>
+<p id="mode" class="notice">加载连接状态…</p><p id="status" role="status" aria-live="polite"></p>
+<nav aria-label="协作导航"><button data-panel="members">成员与连接</button><button data-panel="policy">权限</button><button data-panel="daily">日常与共同空间</button><button data-panel="review">审批与审计</button></nav>
+<section id="members" class="card"><h2>协作成员</h2><form id="new-member"><label>成员昵称<input name="name" required maxlength="100"></label><button>添加成员</button></form><div id="member-list"></div><h3>统一 MCP 接入地址</h3><div class="row"><input id="mcp-url" readonly aria-label="统一 MCP 地址"><button id="copy-mcp-url" type="button">复制地址</button></div><h3>OAuth 连接绑定</h3><p>先在 AI 客户端完成授权，再将对应授权族绑定给成员。身份不是由 AI 自报名称决定。</p><button id="refresh-bindings">刷新授权连接</button><div id="binding-list"></div></section>
+<section id="policy" class="card" hidden>
+  <div class="permission-head"><div><h2>权限设置</h2><p class="muted">决定每位 AI 成员能访问什么、可以自主完成什么。</p></div><label>选择成员<select id="policy-member"></select></label></div>
+  <form id="policy-form" hidden>
+    <div class="permission-member"><div id="permission-avatar" class="permission-avatar">AI</div><div class="permission-member-text"><strong id="permission-name"></strong><small id="permission-state" class="muted"></small></div><label class="permission-switch"><input type="checkbox" id="enabled">启用成员</label></div>
+    <h3>快捷授权</h3><p class="muted">先选择适合的协作方式，再调整下方模块。任何调整都要保存后才生效。</p>
+    <div class="permission-presets">
+      <button type="button" data-preset="read" aria-label="只读观察者"><span class="permission-preset-icon">◉</span><strong>只读观察者</strong><small>查看项目、文件和共同记录</small></button>
+      <button type="button" data-preset="partner" aria-label="协作伙伴"><span class="permission-preset-icon">✦</span><strong>协作伙伴</strong><small>日常自主操作，敏感操作需审批</small></button>
+      <button type="button" data-preset="full" aria-label="完全授权"><span class="permission-preset-icon">◇</span><strong>完全授权</strong><small>所选范围内直接操作，含个人日常</small></button>
+      <button type="button" data-preset="deny" aria-label="全部关闭"><span class="permission-preset-icon">⊘</span><strong>全部关闭</strong><small>禁用成员并清空授权</small></button>
+    </div>
+    <div id="full-scope-choice" class="permission-scope-choice" hidden>
+      <label>完全授权范围<select id="full-scope"><option value="">请选择</option><option value="choose">分别选择项目和文件范围</option><option value="all">全部项目与文件（包括未来新增）</option></select></label>
+      <button id="apply-full-scope" type="button" disabled>应用所选范围</button><p class="muted">完全授权包含用户个人日常、共同空间及敏感操作；仍受服务器安全边界约束。</p>
+    </div>
+    <h3>模块权限</h3><div id="permission-modules"></div>
+    <label class="permission-protect"><input type="checkbox" id="protect-sensitive" checked>删除、归档、导入导出、恢复等敏感操作需要审批</label>
+    <p id="permission-protect-hint" class="muted">仅调整普通模块规则；高级例外保留。</p>
+    <details id="advanced-policy" class="permission-advanced">
+      <summary>高级权限设置 <small>单项操作、资源范围及例外规则</small></summary>
+      <p class="muted">普通模式无法准确表示的规则会原样保留。此处可直接编辑具体权限；明确禁止规则优先于其他规则。</p>
+      <label><input type="checkbox" id="daily-enabled">启用自己的日常</label>
+      <datalist id="resource-scopes"></datalist><div id="rules"></div><button type="button" id="add-rule">添加规则</button>
+    </details>
+    <div class="permission-save"><div><strong>当前授权摘要</strong><p id="permission-summary" aria-live="polite"></p></div><button type="submit" class="primary" id="save-policy">保存当前配置</button></div>
+  </form>
+</section>
+<section id="daily" class="card" hidden><h2>日常与共同空间</h2><p>项目任务与原任务清单实时共用；旧日记可手动复制，不覆盖现有记录。AI 心情为角色表达，不代表实际感受。</p><button id="legacy-preview">预览旧日记迁移</button><div id="legacy-result"></div><label>成员筛选<select id="daily-filter"></select></label><label>日期筛选<input id="day-filter" type="date"></label><button id="refresh-records">刷新</button><div class="row"><label>共同日历月份<input id="calendar-month" type="month"></label><button id="refresh-calendar">显示月历</button></div><div id="calendar-grid" class="calendar-grid"></div><div id="record-list"></div><section id="linked-tasks"><h3>我的项目任务</h3><p class="muted">与原任务清单实时共用数据，不复制任务。<a href="/">管理项目与任务</a></p><div id="linked-task-list"></div></section><h3>工作活动统计</h3><div class="row"><label>成员<select id="summary-member"></select></label><label>开始<input id="summary-start" type="date"></label><label>结束<input id="summary-end" type="date"></label><button id="refresh-summary">生成报告</button></div><div id="summary-output"></div>
+<h3 id="edit-title">新增记录</h3>
+<form id="record-form">
+  <label>归属者<select name="owner" id="record-owner"></select></label>
+  <label>类型<select name="kind" id="record-kind"></select></label>
+  <label>日期<input name="day" type="date" required></label>
+  <label>标题<input name="title" maxlength="180"></label>
+  <label>备注<textarea name="text" maxlength="10000"></textarea></label>
+  <fieldset id="report-fields" aria-describedby="report-period-hint" hidden disabled>
+    <legend>报告周期与证据</legend>
+    <p id="report-period-hint" class="muted">周期含首尾两日，可留空。</p>
+    <div class="row">
+      <label>周期开始<input name="period_start" type="date" min="0001-01-01" max="9999-12-31"></label>
+      <label>周期结束<input name="period_end" type="date" min="0001-01-01" max="9999-12-31"></label>
+    </div>
+    <div id="report-evidence-list"></div>
+    <button type="button" id="add-report-evidence">添加证据链接</button>
+  </fieldset>
+  <template id="report-evidence-template">
+    <fieldset>
+      <legend></legend>
+      <label>证据标题<input name="evidence_label" required></label>
+      <label>证据网址<input name="evidence_url" type="url" placeholder="https://" required></label>
+      <button type="button" data-remove-evidence>移除</button>
+    </fieldset>
+  </template>
+  <div id="record-time-fields">
+    <label>开始（ISO 含时区，可选）<input name="start" placeholder="2026-12-01T09:00:00+08:00"></label>
+    <label>结束（ISO 含时区，可选）<input name="end"></label>
+  </div>
+  <label>共同参与者<select id="participants" multiple></select></label>
+  <label><input name="completed" type="checkbox">已完成</label>
+  <button class="primary">保存记录</button><button type="button" id="cancel-edit">取消编辑</button>
+</form></section>
+<section id="review" class="card" hidden><h2>待审批</h2><button id="refresh-review">刷新</button><div id="request-list"></div>
+    <section id="audit-section" aria-labelledby="audit">
+        <h2 id="audit" tabindex="-1">操作记录</h2>
+        <form id="audit-filters" class="row audit-filters">
+            <label>成员（操作者）<select name="member_id"><option value="">全部成员</option></select></label>
+            <label>模块<select name="module"><option value="">全部模块</option></select></label>
+            <label>操作<select name="action"><option value="">全部操作</option></select></label>
+            <label>结果<select name="outcome">
+                <option value="">全部结果</option><option value="applied">已执行</option>
+                <option value="pending">待审批</option><option value="approved">已批准</option>
+                <option value="rejected">已拒绝</option>
+            </select></label>
+            <label>开始日期<input name="start" type="date" aria-describedby="audit-timezone"></label>
+            <label>结束日期<input name="end" type="date" aria-describedby="audit-timezone"></label>
+            <div class="row audit-filter-actions">
+                <button type="submit" class="primary">应用筛选</button>
+                <button type="reset">清除筛选</button>
+            </div>
+        </form>
+        <p id="audit-timezone" class="muted"></p>
+        <p id="audit-status" role="status" tabindex="-1"></p>
+        <ul id="audit-list" class="audit-events" aria-label="审计记录"></ul>
+        <nav id="audit-pages" aria-label="审计分页" hidden>
+            <button type="button" id="audit-previous">上一页</button>
+            <button type="button" id="audit-next">下一页</button>
+        </nav>
+    </section>
+</section>
+</main></div></body></html>

@@ -1,0 +1,27 @@
+services:
+  daylight:
+    build: .
+    ports:
+      - "127.0.0.1:${DAYLIGHT_PORT:-8765}:8765"
+    environment:
+      DAYLIGHT_DATA_SLOT: "${DAYLIGHT_DATA_SLOT:-workspace}"
+      APP_ORIGIN: "${DAYLIGHT_APP_ORIGIN:-http://localhost:${DAYLIGHT_PORT:-8765}}"
+      ALLOWED_HOSTS: "${DAYLIGHT_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      SESSION_SECURE: "${DAYLIGHT_SESSION_SECURE:-false}"
+      WORKSPACE_TIMEZONE: "${DAYLIGHT_TIMEZONE:-Asia/Shanghai}"
+    volumes:
+      - workspace:/var/lib/daylight
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  workspace:

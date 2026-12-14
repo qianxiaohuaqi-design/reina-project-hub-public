@@ -1,0 +1,19 @@
+/* Frappe 1.2.2 exposes a style condition without an importable CSS subpath. */
+@import '../../node_modules/frappe-gantt/dist/frappe-gantt.css';
+
+.studio-adapter .sa-gantt {
+  --g-arrow-color: #6f91b5;
+  --g-bar-color: #e1eefb;
+  --g-row-border-color: #d9e5f2;
+  --g-progress-color: #a7c9e8;
+  --g-text-dark: #354b65;
+  border: 1px solid var(--sa-line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.studio-adapter .sa-gantt svg .bar-label {
+  font-family: system-ui, sans-serif;
+  pointer-events: none;
+}
